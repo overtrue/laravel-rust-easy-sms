@@ -1,0 +1,16 @@
+[package]
+name = "overtrue-laravel-easy-sms"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "EasySms service provider and notification channel for Laravel Rust."
+
+[dependencies]
+laravel-rust.workspace = true
+overtrue-easy-sms = { version = "0.1.0", path = "../overtrue-easy-sms" }
+
+[dev-dependencies]
+serde_json.workspace = true
