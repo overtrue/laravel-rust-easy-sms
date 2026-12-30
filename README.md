@@ -6,16 +6,16 @@
 
 | Crate | 用途 |
 | --- | --- |
-| [overtrue-easy-sms](crates/overtrue-easy-sms) | 纯 Rust 异步客户端，使用 Tokio，可独立安装 |
-| [overtrue-laravel-easy-sms](crates/overtrue-laravel-easy-sms) | Laravel for Rust 0.7.0 服务提供者、配置和通知通道，已重新导出核心 API |
+| [overtrue-easy-sms](https://crates.io/crates/overtrue-easy-sms) | 纯 Rust 异步客户端，使用 Tokio，可独立安装 |
+| [overtrue-laravel-easy-sms](https://crates.io/crates/overtrue-laravel-easy-sms) | Laravel for Rust 0.7.0 服务提供者、配置和通知通道，已重新导出核心 API |
 
-需要 Rust 1.99 或更高版本。以下示例通过 Git 安装。调用真实网关会产生短信费用，请先替换模板和收件人。
+需要 Rust 1.99 或更高版本。以下示例通过 crates.io 安装。调用真实网关会产生短信费用，请先替换模板和收件人。
 
 ## 在 Rust 中发送
 
 ```toml
 [dependencies]
-overtrue-easy-sms = { git = "https://github.com/overtrue/laravel-rust-easy-sms" }
+overtrue-easy-sms = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
@@ -48,14 +48,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 - 默认按注册顺序发送。可用 `EasySms::new().strategy(Strategy::Random)` 随机排序，或用 `.timeout(Duration::from_secs(3))` 设置每次尝试的超时。
 - 网关选择优先级从高到低为 `sms.send_via(to, &msg, &["aliyun"])`、`Message::via(["aliyun"])`、所有已注册网关。空列表沿用下一级。重复名称只尝试一次，未知名称在发送前报错。
 - `.for_gateway(name, message)` 完整替换该网关的正文、模板、参数和签名。使用 `.sign_name("示例")` 单独指定阿里云或腾讯云签名。腾讯云按 `.param()` 的调用顺序取值。
-- 号码支持本地纯数字、`+86…` 和 `0086…`，只做格式检查。国际号码建议使用带国家码的 E.164 格式。注册自定义网关请实现异步 [Gateway](crates/overtrue-easy-sms/src/lib.rs)，参见[测试驱动](crates/overtrue-easy-sms/tests/dispatch.rs)。
+- 号码支持本地纯数字、`+86…` 和 `0086…`，只做格式检查。国际号码建议使用带国家码的 E.164 格式。注册自定义网关请实现异步 [Gateway](https://github.com/overtrue/laravel-rust-easy-sms/blob/main/crates/overtrue-easy-sms/src/lib.rs)，参见[测试驱动](https://github.com/overtrue/laravel-rust-easy-sms/blob/main/crates/overtrue-easy-sms/tests/dispatch.rs)。
 
 ## 在 Laravel for Rust 中发送
 
 ```toml
 [dependencies]
 laravel-rust = { version = "=0.7.0", default-features = false }
-overtrue-laravel-easy-sms = { git = "https://github.com/overtrue/laravel-rust-easy-sms" }
+overtrue-laravel-easy-sms = "0.1"
 ```
 
 在应用的 `src/app.rs` 中注册服务提供者。
@@ -133,7 +133,7 @@ async fn notify(user: &User) -> laravel::Result<()> {
 }
 ```
 
-即时发送时将 `.queue(...)` 换成 `.send(...)`。异步队列需要配置应用密钥、队列连接和 worker。测试时可用 `.with_services(...)` 注入自定义网关，见[应用测试](crates/overtrue-laravel-easy-sms/tests/laravel.rs)。
+即时发送时将 `.queue(...)` 换成 `.send(...)`。异步队列需要配置应用密钥、队列连接和 worker。测试时可用 `.with_services(...)` 注入自定义网关，见[应用测试](https://github.com/overtrue/laravel-rust-easy-sms/blob/main/crates/overtrue-laravel-easy-sms/tests/laravel.rs)。
 
 ## 网关与配置
 
@@ -164,4 +164,4 @@ cargo test --workspace --locked
 
 测试使用本地 HTTP 模拟服务和 Laravel 测试应用，无需真实密钥。阿里云和腾讯云签名测试使用 PHP 实现生成的固定结果。
 
-[MIT](LICENSE)
+[MIT](https://github.com/overtrue/laravel-rust-easy-sms/blob/main/LICENSE)
